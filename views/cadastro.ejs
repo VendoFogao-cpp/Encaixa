@@ -1,0 +1,182 @@
+<%- include('partials/head', {titulo: 'Criar conta'}) %>
+<%- include('partials/header', {active: ''}) %>
+
+<main class="container narrow">
+  <div class="page-head">
+    <h1>Criar sua conta</h1>
+    <p>Leva poucos minutos. Seus dados são usados apenas para verificação e para o funcionamento da plataforma.</p>
+  </div>
+
+  <% if (erro) { %><div class="alert error"><%= erro %></div><% } %>
+
+  <div class="card-form">
+    <form method="POST" action="/cadastro" enctype="application/x-www-form-urlencoded">
+      <div class="type-toggle">
+        <button type="button" id="btnTipoFreela" onclick="setTipo('freelancer')">Sou freelancer</button>
+        <button type="button" id="btnTipoEmpresa" onclick="setTipo('empresa')">Sou empresa</button>
+      </div>
+      <input type="hidden" name="tipo" id="tipoInput" value="<%= tipoInicial %>">
+
+      <fieldset>
+        <legend>Dados pessoais</legend>
+        <div class="grid-2">
+          <div>
+            <label>Nome</label>
+            <input type="text" name="nome" required value="<%= valores.nome || '' %>">
+          </div>
+          <div>
+            <label>Sobrenome</label>
+            <input type="text" name="sobrenome" required value="<%= valores.sobrenome || '' %>">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>CPF</label>
+            <input type="text" name="cpf" required placeholder="000.000.000-00" value="<%= valores.cpf || '' %>">
+          </div>
+          <div>
+            <label>Idade</label>
+            <input type="number" name="idade" min="18" max="120" required value="<%= valores.idade || '' %>">
+            <div class="hint">É preciso ter 18 anos ou mais.</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Endereço</label>
+            <input type="text" name="endereco" required placeholder="Rua, bairro, cidade" value="<%= valores.endereco || '' %>">
+          </div>
+          <div>
+            <label>Número</label>
+            <input type="text" name="numero" required value="<%= valores.numero || '' %>">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dados da conta</legend>
+        <label>E-mail</label>
+        <input type="email" name="email" required value="<%= valores.email || '' %>">
+        <label>Confirmar e-mail</label>
+        <input type="email" name="confirmar_email" required value="<%= valores.confirmar_email || '' %>">
+        <div class="grid-2">
+          <div>
+            <label>Senha</label>
+            <input type="password" name="senha" required minlength="6">
+          </div>
+          <div>
+            <label>Confirmar senha</label>
+            <input type="password" name="confirmarSenha" required minlength="6">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="fieldsetFreelancer">
+        <legend>Perfil de freelancer</legend>
+        <label>Área de atuação</label>
+        <input type="text" name="area" placeholder="Ex: Design gráfico, Redação, Dev web..." value="<%= valores.area || '' %>">
+        <label>Sobre você</label>
+        <textarea name="descricao" rows="3" placeholder="Experiência, tipo de projeto que busca..."><%= valores.descricao || '' %></textarea>
+        <label>Principais habilidades (separadas por vírgula)</label>
+        <input type="text" name="habilidades" placeholder="Ex: Figma, Photoshop, Branding" value="<%= valores.habilidades || '' %>">
+        <label>Experiências anteriores</label>
+        <textarea name="experiencias" rows="3" placeholder="Trabalhos ou projetos anteriores relevantes"><%= valores.experiencias || '' %></textarea>
+        <label>Carga horária disponível</label>
+        <input type="text" name="carga_horaria" placeholder="Ex: 20h/semana, período integral..." value="<%= valores.carga_horaria || '' %>">
+        <div class="grid-2">
+          <div>
+            <label>Cidade / Remoto</label>
+            <input type="text" name="cidade" value="<%= valores.cidade || '' %>">
+          </div>
+          <div>
+            <label>Contato</label>
+            <input type="text" name="contato" placeholder="E-mail, telefone ou WhatsApp" value="<%= valores.contato || '' %>">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Instagram (opcional)</label>
+            <input type="text" name="instagram" placeholder="@seuusuario" value="<%= valores.instagram || '' %>">
+          </div>
+          <div>
+            <label>LinkedIn (opcional)</label>
+            <input type="text" name="linkedin" placeholder="linkedin.com/in/..." value="<%= valores.linkedin || '' %>">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="fieldsetEmpresa">
+        <legend>Perfil da empresa</legend>
+        <label>Nome da empresa</label>
+        <input type="text" name="nome_empresa" value="<%= valores.nome_empresa || '' %>">
+        <label>Setor</label>
+        <input type="text" name="setor" placeholder="Ex: Marketing, Tecnologia, Varejo..." value="<%= valores.setor || '' %>">
+        <label>Cargo da vaga</label>
+        <input type="text" name="cargo" placeholder="Ex: Social media, Desenvolvedor(a) front-end..." value="<%= valores.cargo || '' %>">
+        <label>Descrição da vaga</label>
+        <textarea name="descricao" rows="3" placeholder="Descreva o que a empresa precisa"><%= valores.descricao || '' %></textarea>
+        <label>Habilidades buscadas (separadas por vírgula)</label>
+        <input type="text" name="habilidades" placeholder="Ex: Copywriting, SEO, Instagram" value="<%= valores.habilidades || '' %>">
+        <div class="grid-2">
+          <div>
+            <label>Cidade / Remoto</label>
+            <input type="text" name="cidade" value="<%= valores.cidade || '' %>">
+          </div>
+          <div>
+            <label>Contato</label>
+            <input type="text" name="contato" placeholder="E-mail, telefone ou WhatsApp" value="<%= valores.contato || '' %>">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Instagram (opcional)</label>
+            <input type="text" name="instagram" placeholder="@suaempresa" value="<%= valores.instagram || '' %>">
+          </div>
+          <div>
+            <label>LinkedIn (opcional)</label>
+            <input type="text" name="linkedin" placeholder="linkedin.com/company/..." value="<%= valores.linkedin || '' %>">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="checkbox-row">
+        <input type="checkbox" name="lgpd" id="lgpd" required>
+        <label for="lgpd">Li e aceito que meus dados pessoais sejam tratados conforme a <b>LGPD (Lei Geral de Proteção de Dados)</b>, usados apenas para verificação de identidade e funcionamento da plataforma Encaixa.</label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Criar conta</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="auth-switch">
+    Já tem conta? <a href="/login" style="color:var(--teal-dark); font-weight:600;">Entrar</a>
+  </div>
+</main>
+
+<script>
+  function setTipo(tipo){
+    document.getElementById('tipoInput').value = tipo;
+    document.getElementById('btnTipoFreela').classList.toggle('active', tipo === 'freelancer');
+    document.getElementById('btnTipoEmpresa').classList.toggle('active', tipo === 'empresa');
+    document.getElementById('fieldsetFreelancer').style.display = tipo === 'freelancer' ? 'block' : 'none';
+    document.getElementById('fieldsetEmpresa').style.display = tipo === 'empresa' ? 'block' : 'none';
+
+    // Campos com o mesmo "name" existem nos dois blocos (ex: contato, cidade, habilidades).
+    // É preciso desabilitar o bloco inativo para que ele não seja enviado junto no POST.
+    const camposFreela = document.querySelectorAll('#fieldsetFreelancer [name]');
+    const camposEmpresa = document.querySelectorAll('#fieldsetEmpresa [name]');
+
+    camposFreela.forEach(el => {
+      el.disabled = tipo !== 'freelancer';
+      if (el.name === 'area' || el.name === 'contato') el.required = tipo === 'freelancer';
+    });
+    camposEmpresa.forEach(el => {
+      el.disabled = tipo !== 'empresa';
+      if (el.name === 'nome_empresa' || el.name === 'setor' || el.name === 'contato') el.required = tipo === 'empresa';
+    });
+  }
+  setTipo('<%= tipoInicial %>');
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,65 @@
+<%- include('partials/head', {titulo: 'Meu perfil'}) %>
+<%- include('partials/header', {active: 'perfil'}) %>
+
+<main class="container narrow">
+  <div class="page-head">
+    <h1>Meu perfil</h1>
+    <p>Essas informações aparecem para as empresas que virem seu perfil.</p>
+  </div>
+
+  <%- include('partials/alertas') %>
+  <% if (erro) { %><div class="alert error"><%= erro %></div><% } %>
+
+  <div class="card-form">
+    <form method="POST" action="/perfil/editar/freelancer" enctype="multipart/form-data">
+      <label>Foto de perfil</label>
+      <% if (perfil.foto) { %>
+        <img src="<%= perfil.foto %>" alt="" style="width:80px; height:80px; object-fit:cover; border-radius:12px; border:1px solid var(--line); margin-bottom:8px; display:block;">
+      <% } %>
+      <input type="file" name="foto" accept="image/png,image/jpeg,image/webp">
+      <div class="hint">PNG, JPG ou WEBP, até 5MB.</div>
+
+      <label>Área de atuação</label>
+      <input type="text" name="area" required value="<%= perfil.area %>">
+
+      <label>Sobre você</label>
+      <textarea name="descricao" rows="3"><%= perfil.descricao %></textarea>
+
+      <label>Principais habilidades (separadas por vírgula)</label>
+      <input type="text" name="habilidades" value="<%= perfil.habilidades %>">
+
+      <label>Experiências anteriores</label>
+      <textarea name="experiencias" rows="3"><%= perfil.experiencias %></textarea>
+
+      <label>Carga horária disponível</label>
+      <input type="text" name="carga_horaria" placeholder="Ex: 20h/semana" value="<%= perfil.carga_horaria %>">
+
+      <div class="grid-2">
+        <div>
+          <label>Cidade / Remoto</label>
+          <input type="text" name="cidade" value="<%= perfil.cidade %>">
+        </div>
+        <div>
+          <label>Contato</label>
+          <input type="text" name="contato" required value="<%= perfil.contato %>">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Instagram</label>
+          <input type="text" name="instagram" value="<%= perfil.instagram %>">
+        </div>
+        <div>
+          <label>LinkedIn</label>
+          <input type="text" name="linkedin" value="<%= perfil.linkedin %>">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Salvar alterações</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

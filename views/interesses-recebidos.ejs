@@ -1,0 +1,41 @@
+<%- include('partials/head', {titulo: 'Interesses recebidos'}) %>
+<%- include('partials/header', {active: 'interesses-recebidos'}) %>
+
+<main class="container">
+  <div class="page-head">
+    <h1>Interesses recebidos</h1>
+    <p>Freelancers que demonstraram interesse na sua vaga.</p>
+  </div>
+
+  <%- include('partials/alertas') %>
+
+  <% if (interesses.length === 0) { %>
+    <div class="empty"><b>Nenhum interesse recebido ainda</b>Assim que alguém se interessar pela sua vaga, aparece aqui.</div>
+  <% } else { %>
+    <table class="list">
+      <thead>
+        <tr><th>Freelancer</th><th>Área</th><th>Cidade</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% interesses.forEach(function(i){ %>
+          <tr>
+            <td><a href="/freelancers/<%= i.freelancer_perfil_id %>" style="font-weight:600;"><%= i.freelancer_nome %></a></td>
+            <td><%= i.area %></td>
+            <td><%= i.cidade %></td>
+            <td><span class="status-badge <%= i.status %>"><%= i.status === 'pendente' ? 'Aguardando' : i.status === 'aceito' ? 'Aceito' : 'Recusado' %></span></td>
+            <td>
+              <% if (i.status === 'pendente') { %>
+                <div style="display:flex; gap:6px;">
+                  <form method="POST" action="/interesses/<%= i.id %>/aceitar"><button type="submit" class="btn small">Aceitar</button></form>
+                  <form method="POST" action="/interesses/<%= i.id %>/recusar"><button type="submit" class="btn small secondary">Recusar</button></form>
+                </div>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

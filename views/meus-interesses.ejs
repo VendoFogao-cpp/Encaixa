@@ -1,0 +1,33 @@
+<%- include('partials/head', {titulo: 'Meus interesses'}) %>
+<%- include('partials/header', {active: 'meus-interesses'}) %>
+
+<main class="container">
+  <div class="page-head">
+    <h1>Meus interesses</h1>
+    <p>Acompanhe as vagas em que você demonstrou interesse.</p>
+  </div>
+
+  <%- include('partials/alertas') %>
+
+  <% if (interesses.length === 0) { %>
+    <div class="empty"><b>Você ainda não demonstrou interesse em nenhuma vaga</b>Veja as <a href="/empresas" style="color:var(--teal-dark); font-weight:600;">empresas contratando</a>.</div>
+  <% } else { %>
+    <table class="list">
+      <thead>
+        <tr><th>Empresa</th><th>Cargo</th><th>Cidade</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <% interesses.forEach(function(i){ %>
+          <tr>
+            <td><a href="/empresas/<%= i.empresa_perfil_id %>" style="font-weight:600;"><%= i.empresa_nome %></a></td>
+            <td><%= i.cargo %></td>
+            <td><%= i.cidade %></td>
+            <td><span class="status-badge <%= i.status %>"><%= i.status === 'pendente' ? 'Aguardando' : i.status === 'aceito' ? 'Aceito' : 'Recusado' %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

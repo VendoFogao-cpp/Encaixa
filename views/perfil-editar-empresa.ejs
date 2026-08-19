@@ -1,0 +1,69 @@
+<%- include('partials/head', {titulo: 'Meu perfil'}) %>
+<%- include('partials/header', {active: 'perfil'}) %>
+
+<main class="container narrow">
+  <div class="page-head">
+    <h1>Perfil da empresa</h1>
+    <p>Essas informações aparecem para os freelancers que virem sua vaga.</p>
+  </div>
+
+  <%- include('partials/alertas') %>
+  <% if (erro) { %><div class="alert error"><%= erro %></div><% } %>
+
+  <div class="card-form">
+    <form method="POST" action="/perfil/editar/empresa" enctype="multipart/form-data">
+      <label>Cargo da vaga</label>
+      <input type="text" name="cargo" value="<%= perfil.cargo %>" placeholder="Ex: Social media, Dev front-end...">
+
+      <label>Descrição da vaga</label>
+      <textarea name="descricao" rows="3"><%= perfil.descricao %></textarea>
+
+      <label>Habilidades buscadas (separadas por vírgula)</label>
+      <input type="text" name="habilidades_busca" value="<%= perfil.habilidades_busca %>">
+
+      <div class="grid-2">
+        <div>
+          <label>Cidade / Remoto</label>
+          <input type="text" name="cidade" value="<%= perfil.cidade %>">
+        </div>
+        <div>
+          <label>Contato</label>
+          <input type="text" name="contato" required value="<%= perfil.contato %>">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Instagram</label>
+          <input type="text" name="instagram" value="<%= perfil.instagram %>">
+        </div>
+        <div>
+          <label>LinkedIn</label>
+          <input type="text" name="linkedin" value="<%= perfil.linkedin %>">
+        </div>
+      </div>
+
+      <label>Fotos do local (até 5)</label>
+      <input type="file" name="fotos" accept="image/png,image/jpeg,image/webp" multiple>
+      <div class="hint">PNG, JPG ou WEBP, até 5MB cada.</div>
+
+      <% if (fotos.length) { %>
+        <div class="existing-photos">
+          <% fotos.forEach(function(f){ %>
+            <div class="thumb">
+              <img src="<%= f.arquivo %>" alt="">
+              <form action="/perfil/foto/remover/<%= f.id %>" method="POST" onsubmit="return confirm('Remover esta foto?')">
+                <button type="submit">✕</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Salvar alterações</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

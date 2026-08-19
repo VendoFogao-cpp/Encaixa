@@ -1,0 +1,55 @@
+<%- include('partials/head', {titulo: 'Vagas'}) %>
+<%- include('partials/header', {active: 'empresas'}) %>
+
+<main class="container">
+  <div class="page-head">
+    <h1>Empresas contratando</h1>
+    <p>Mostrando apenas empresas com vaga ativa no momento.</p>
+  </div>
+
+  <%- include('partials/alertas') %>
+
+  <form class="search-box" method="GET" action="/empresas">
+    <input type="text" name="q" placeholder="Buscar por cargo, setor ou habilidade..." value="<%= q %>">
+  </form>
+
+  <div class="cards-grid">
+    <% if (empresas.length === 0) { %>
+      <div class="empty"><b>Nenhuma vaga ativa no momento</b>Volte mais tarde ou ajuste sua busca.</div>
+    <% } %>
+    <% empresas.forEach(function(e){ %>
+      <% const status = statusPorEmpresa[e.id]; %>
+      <div class="card empresa">
+        <div class="card-top">
+          <div>
+            <div class="card-name"><a href="/empresas/<%= e.id %>"><%= e.nome %></a></div>
+            <span class="card-role"><%= e.cargo || e.setor %></span>
+          </div>
+        </div>
+        <div class="card-desc"><%= (e.descricao || '').slice(0, 140) %><%= (e.descricao || '').length > 140 ? '…' : '' %></div>
+        <div class="card-meta">
+          <% (e.habilidades_busca || '').split(',').map(s => s.trim()).filter(Boolean).slice(0,6).forEach(function(s){ %>
+            <span class="tag"><%= s %></span>
+          <% }) %>
+        </div>
+        <div class="card-foot">
+          <span class="city"><%= e.cidade %></span>
+          <% if (status === 'aceito') { %>
+            <span class="status-badge aceito">Aceito</span>
+          <% } else if (status === 'pendente') { %>
+            <span class="status-badge pendente">Interesse enviado</span>
+          <% } else if (status === 'recusado') { %>
+            <span class="status-badge recusado">Não aceito</span>
+          <% } else { %>
+            <form method="POST" action="/interesses" style="margin:0;">
+              <input type="hidden" name="empresa_id" value="<%= e.id %>">
+              <button type="submit" class="btn small">Tenho interesse</button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

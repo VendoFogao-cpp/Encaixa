@@ -1,0 +1,53 @@
+<%- include('partials/head', {titulo: 'Freelancers'}) %>
+<%- include('partials/header', {active: 'freelancers'}) %>
+
+<main class="container">
+  <div class="page-head">
+    <h1>Freelancers disponíveis</h1>
+    <p>Mostrando apenas pessoas ativas no momento.</p>
+  </div>
+
+  <%- include('partials/alertas') %>
+
+  <form class="search-box" method="GET" action="/freelancers">
+    <input type="text" name="q" placeholder="Buscar por área, habilidade ou cidade..." value="<%= q %>">
+  </form>
+
+  <div class="cards-grid">
+    <% if (freelancers.length === 0) { %>
+      <div class="empty"><b>Nenhum freelancer ativo no momento</b>Volte mais tarde ou ajuste sua busca.</div>
+    <% } %>
+    <% freelancers.forEach(function(f){ %>
+      <% const status = statusPorFreelancer[f.id]; %>
+      <div class="card">
+        <div class="card-top">
+          <img class="avatar" src="<%= f.foto || 'https://api.dicebear.com/7.x/initials/svg?seed=' + encodeURIComponent(f.nome) %>" alt="">
+          <div>
+            <div class="card-name"><a href="/freelancers/<%= f.id %>"><%= f.nome %></a></div>
+            <span class="card-role"><%= f.area %></span>
+          </div>
+        </div>
+        <div class="card-desc"><%= (f.descricao || '').slice(0, 140) %><%= (f.descricao || '').length > 140 ? '…' : '' %></div>
+        <div class="card-meta">
+          <% (f.habilidades || '').split(',').map(s => s.trim()).filter(Boolean).slice(0,6).forEach(function(s){ %>
+            <span class="tag"><%= s %></span>
+          <% }) %>
+        </div>
+        <div class="card-foot">
+          <span class="city"><%= f.cidade %></span>
+          <% if (status === 'aceito') { %>
+            <span class="status-badge aceito">Aceito</span>
+          <% } else if (status === 'pendente') { %>
+            <span class="status-badge pendente">Interesse recebido</span>
+          <% } else if (status === 'recusado') { %>
+            <span class="status-badge recusado">Recusado</span>
+          <% } else { %>
+            <a href="/freelancers/<%= f.id %>" class="btn small secondary">Ver perfil</a>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
